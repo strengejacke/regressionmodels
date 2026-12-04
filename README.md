@@ -58,7 +58,7 @@ issue](https://github.com/strengejacke/regressionmodels/issues)).
 <td style="text-align: left;">Binary</td>
 <td style="text-align: left;">Success yes/no</td>
 <td style="text-align: left;">binary logistic</td>
-<td style="text-align: left;"><code>glm(family=binomial)</code></td>
+<td style="text-align: left;"><code>glm(success ~ x, family = binomial(link = "logit"))</code></td>
 <td style="text-align: left;"><a href="https://stats.idre.ucla.edu/r/dae/logit-regression/">UCLA</a></td>
 <td style="text-align: left;"><code>brm(family = binomial())</code></td>
 </tr>
@@ -90,8 +90,8 @@ issue](https://github.com/strengejacke/regressionmodels/issues)).
 <tr class="odd">
 <td style="text-align: left;">Trials (or proportions of <em>counts</em>)</td>
 <td style="text-align: left;">20 successes out of 30 trials</td>
-<td style="text-align: left;">logistic</td>
-<td style="text-align: left;"><code>glm(cbind(successes, failures), family=binomial)</code></td>
+<td style="text-align: left;">binomial logistic</td>
+<td style="text-align: left;"><code>glm(cbind(successes, failures) ~ x, family = binomial(link = "logit"))</code></td>
 <td style="text-align: left;"><a href="http://had.co.nz/notes/modelling/logistic-regression.html">Hadley’s notes</a></td>
 <td style="text-align: left;"><code>brm(successes | trials(total), family = binomial())</code></td>
 </tr>
@@ -390,10 +390,11 @@ issue](https://github.com/strengejacke/regressionmodels/issues)).
     counterpart.
 
   - Note that ratios or proportions from **count data**, like
-    `cbind(successes, failures)`, are modelled as logistic regression
-    with `glm(cbind(successes, failures), family=binomial())`, while
-    ratios from **continuous data** (where the response ranges from zero
-    to one) are modelled using beta-regression.
+    `cbind(successes, failures)`, are modelled as binomial logistic
+    regression with
+    `glm(cbind(successes, failures) ~ x, family = binomial(link = "logit"))`,
+    while ratios from **continuous data** (where the response ranges from
+    zero to one) are modelled using beta-regression.
 
   - Usually, zero-inflated models are used when 0 or 1 come from a
     separate process or category. However, when the 0/1 values are most
