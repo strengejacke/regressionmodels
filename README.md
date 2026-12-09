@@ -105,6 +105,25 @@ issue](https://github.com/strengejacke/regressionmodels/issues)).
 <td style="text-align: left;"></td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;">Trials with overdispersion</td>
+<td style="text-align: left;">Successes out of known trial totals</td>
+<td style="text-align: left;">Beta-binomial <em>(see note below)</em></td>
+<td style="text-align: left;">- <code>BBreg()</code><br />
+- <code>betabin()</code><br />
+- <code>vglm(family=betabinomial)</code></td>
+<td style="text-align: left;"><a href="https://www.rdatagen.net/post/binary-beta-beta-binomial/">ouR data generation</a></td>
+<td style="text-align: left;"><code>brm(successes | trials(total), family = beta_binomial())</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">- <code>glmmTMB(family=betabinomial)</code><br />
+- <code>glmmTMB(ziformula, family=betabinomial)</code></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">Count data</td>
 <td style="text-align: left;">Number of usage, counts of events</td>
 <td style="text-align: left;">Poisson</td>
@@ -221,11 +240,8 @@ issue](https://github.com/strengejacke/regressionmodels/issues)).
 <tr class="odd">
 <td style="text-align: left;">Proportion / Ratio (including zero and one)</td>
 <td style="text-align: left;">Percentages, proportions of <em>continuous</em> data</td>
-<td style="text-align: left;">Beta-Binomial, zero-inflated Beta, ordered Beta <em>(see note below)</em></td>
-<td style="text-align: left;">- <code>BBreg()</code><br />
-- <code>betabin()</code><br />
-- <code>vglm(family=betabinomial)</code><br />
-- <code>ordbetareg()</code></td>
+<td style="text-align: left;">Zero-inflated Beta, zero-one-inflated Beta, ordered Beta <em>(see note below)</em></td>
+<td style="text-align: left;"><code>ordbetareg()</code></td>
 <td style="text-align: left;"><a href="https://www.rdatagen.net/post/binary-beta-beta-binomial/">ouR data generation</a></td>
 <td style="text-align: left;"><code>brm(family = zero_one_inflated_beta())</code></td>
 </tr>
@@ -234,8 +250,7 @@ issue](https://github.com/strengejacke/regressionmodels/issues)).
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">- <code>glmmTMB(ziformula, family=beta_family)</code><br />
-- <code>glmmTMB(ziformula, family= betabinomial)</code><br />
-- <code>glmmTMB(ziformula, family= ordbeta)</code><br />
+- <code>glmmTMB(family=ordbeta)</code><br />
 - <code>ordbetareg()</code></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
@@ -389,12 +404,17 @@ issue](https://github.com/strengejacke/regressionmodels/issues)).
     response-type and family should be used as for their `glm`
     counterpart.
 
-  - Note that ratios or proportions from **count data**, like
-    `cbind(successes, failures)`, are modelled as binomial logistic
-    regression with
-    `glm(cbind(successes, failures) ~ x, family = binomial(link = "logit"))`,
-    while ratios from **continuous data** (where the response ranges from
-    zero to one) are modelled using beta-regression.
+  - **Discrete proportions** come from success counts divided by known
+    trial totals. Binomial logistic regression models these counts using
+    their trial totals, for example with
+    `glm(cbind(successes, failures) ~ x, family = binomial(link = "logit"))`.
+    Beta-binomial regression allows overdispersion. Zero-inflated binomial
+    and beta-binomial models can account for excess zero counts.
+
+  - **Continuous proportions** express a fraction of a measured quantity.
+    Standard beta regression applies to values strictly between zero and
+    one. Zero-inflated and zero-one-inflated beta models add point masses
+    at zero and at both boundaries, respectively.
 
   - Usually, zero-inflated models are used when 0 or 1 come from a
     separate process or category. However, when the 0/1 values are most

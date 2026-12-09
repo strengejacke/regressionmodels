@@ -35,7 +35,7 @@ for (i in seq_len(nrow(tab))) {
   if (grepl(";", x, fixed = TRUE)) {
     x <- unlist(strsplit(x, ";", fixed = TRUE))
     x <- paste("-", trimws(x))
-    x <- paste0(x, collapse = "\\\n")
+    x <- paste0(x, collapse = "<br />")
     tab$R.function...R.function.for.mixed.models[i] <- x
   }
 }
@@ -58,7 +58,9 @@ insight::export_table(tab, format = "md", align = "left")
 
 - `*` indicates that for the mixed models functions the same response-type and family should be used as for their `glm` counterpart.
 
-- Note that ratios or proportions from **count data**, like `cbind(successes, failures)`, are modelled as binomial logistic regression with `glm(cbind(successes, failures) ~ x, family = binomial(link = "logit"))`, while ratios from **continuous data** (where the response ranges from zero to one) are modelled using beta-regression.
+- **Discrete proportions** come from success counts divided by known trial totals. Binomial logistic regression models these counts using their trial totals, for example with `glm(cbind(successes, failures) ~ x, family = binomial(link = "logit"))`. Beta-binomial regression allows overdispersion. Zero-inflated binomial and beta-binomial models can account for excess zero counts.
+
+- **Continuous proportions** express a fraction of a measured quantity. Standard beta regression applies to values strictly between zero and one. Zero-inflated and zero-one-inflated beta models add point masses at zero and at both boundaries, respectively.
 
 - Usually, zero-inflated models are used when 0 or 1 come from a separate process or category. However, when the 0/1 values are most consistent with censoring rather than with a separate category/process, the ordered beta regression is probably a better choice (i.e., 0 mean "below detection", not "something qualitatively different happened") (Source: https://twitter.com/bolkerb/status/1577755600808775680)
 
