@@ -58,7 +58,7 @@ issue](https://github.com/strengejacke/regressionmodels/issues)).
 <td style="text-align: left;">Binary</td>
 <td style="text-align: left;">Success yes/no</td>
 <td style="text-align: left;">binary logistic</td>
-<td style="text-align: left;"><code>glm(family=binomial)</code></td>
+<td style="text-align: left;"><code>glm(success ~ x, family = binomial(link = "logit"))</code></td>
 <td style="text-align: left;"><a href="https://stats.idre.ucla.edu/r/dae/logit-regression/">UCLA</a></td>
 <td style="text-align: left;"><code>brm(family = binomial())</code></td>
 </tr>
@@ -90,8 +90,8 @@ issue](https://github.com/strengejacke/regressionmodels/issues)).
 <tr class="odd">
 <td style="text-align: left;">Trials (or proportions of <em>counts</em>)</td>
 <td style="text-align: left;">20 successes out of 30 trials</td>
-<td style="text-align: left;">logistic</td>
-<td style="text-align: left;"><code>glm(cbind(successes, failures), family=binomial)</code></td>
+<td style="text-align: left;">binomial logistic</td>
+<td style="text-align: left;"><code>glm(cbind(successes, failures) ~ x, family = binomial(link = "logit"))</code></td>
 <td style="text-align: left;"><a href="http://had.co.nz/notes/modelling/logistic-regression.html">Hadley’s notes</a></td>
 <td style="text-align: left;"><code>brm(successes | trials(total), family = binomial())</code></td>
 </tr>
@@ -405,10 +405,11 @@ issue](https://github.com/strengejacke/regressionmodels/issues)).
     counterpart.
 
   - **Discrete proportions** come from success counts divided by known
-    trial totals. Binomial regression models these counts using their
-    trial totals. Beta-binomial regression allows overdispersion.
-    Zero-inflated binomial and beta-binomial models can account for excess
-    zero counts.
+    trial totals. Binomial logistic regression models these counts using
+    their trial totals, for example with
+    `glm(cbind(successes, failures) ~ x, family = binomial(link = "logit"))`.
+    Beta-binomial regression allows overdispersion. Zero-inflated binomial
+    and beta-binomial models can account for excess zero counts.
 
   - **Continuous proportions** express a fraction of a measured quantity.
     Standard beta regression applies to values strictly between zero and

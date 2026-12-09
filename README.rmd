@@ -58,7 +58,7 @@ insight::export_table(tab, format = "md", align = "left")
 
 - `*` indicates that for the mixed models functions the same response-type and family should be used as for their `glm` counterpart.
 
-- **Discrete proportions** come from success counts divided by known trial totals. Binomial regression models these counts using their trial totals. Beta-binomial regression allows overdispersion. Zero-inflated binomial and beta-binomial models can account for excess zero counts.
+- **Discrete proportions** come from success counts divided by known trial totals. Binomial logistic regression models these counts using their trial totals, for example with `glm(cbind(successes, failures) ~ x, family = binomial(link = "logit"))`. Beta-binomial regression allows overdispersion. Zero-inflated binomial and beta-binomial models can account for excess zero counts.
 
 - **Continuous proportions** express a fraction of a measured quantity. Standard beta regression applies to values strictly between zero and one. Zero-inflated and zero-one-inflated beta models add point masses at zero and at both boundaries, respectively.
 
