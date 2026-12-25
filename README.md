@@ -153,7 +153,7 @@ issue](https://github.com/strengejacke/regressionmodels/issues)).
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">- <code>glmer.nb()</code><br />
-- <code>glmmTMB(family=nbinom)</code></td>
+- <code>glmmTMB(family=nbinom2)</code></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 </tr>
@@ -185,7 +185,7 @@ issue](https://github.com/strengejacke/regressionmodels/issues)).
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;"><code>glmmTMB(ziformula, family=nbinom)</code></td>
+<td style="text-align: left;"><code>glmmTMB(ziformula, family=nbinom2)</code></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 </tr>
@@ -217,7 +217,7 @@ issue](https://github.com/strengejacke/regressionmodels/issues)).
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;"><code>glmmTMB(family=truncated_nbinom)</code></td>
+<td style="text-align: left;"><code>glmmTMB(family=truncated_nbinom2)</code></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 </tr>
@@ -358,7 +358,7 @@ issue](https://github.com/strengejacke/regressionmodels/issues)).
 <td style="text-align: left;">Continuous, but exponential growth</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">log-transformed, non-linear</td>
-<td style="text-align: left;">- <code>glm(family=Gaussian("log")</code><br />
+<td style="text-align: left;">- <code>glm(family=gaussian("log"))</code><br />
 - <code>nls()</code></td>
 <td style="text-align: left;"><a href="https://www.statforbiology.com/nonlinearregression/usefulequations">Some useful equations</a>, <a href="https://stats.stackexchange.com/a/61806/54740">linear vs. non-linear regression</a></td>
 <td style="text-align: left;"></td>
